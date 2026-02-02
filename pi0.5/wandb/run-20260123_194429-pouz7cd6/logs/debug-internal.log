@@ -1,0 +1,7 @@
+{"time":"2026-01-23T19:44:29.237675761-08:00","level":"INFO","msg":"stream: starting","core version":"0.19.11","symlink path":"/home/richtech/Documents/GitHub/openpi/wandb/run-20260123_194429-pouz7cd6/logs/debug-core.log"}
+{"time":"2026-01-23T19:44:29.506395127-08:00","level":"INFO","msg":"created new stream","id":"pouz7cd6"}
+{"time":"2026-01-23T19:44:29.506424793-08:00","level":"INFO","msg":"stream: started","id":"pouz7cd6"}
+{"time":"2026-01-23T19:44:29.506448778-08:00","level":"INFO","msg":"handler: started","stream_id":"pouz7cd6"}
+{"time":"2026-01-23T19:44:29.506457314-08:00","level":"INFO","msg":"sender: started","stream_id":"pouz7cd6"}
+{"time":"2026-01-23T19:44:29.506464016-08:00","level":"INFO","msg":"writer: Do: started","stream_id":"pouz7cd6"}
+{"time":"2026-01-23T19:44:29.909509102-08:00","level":"INFO","msg":"Starting system monitor"}

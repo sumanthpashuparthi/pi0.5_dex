@@ -1,0 +1,361 @@
+12:18:00.408 [I] Loaded norm stats from /home/richtech/datas/lerobot                              (892175:config.py:199)
+12:18:00.409 [I] data_config: DataConfig(repo_id='lerobots', asset_id='lerobot', norm_stats={'state': NormStats(mean=array([ 139.13624573,   75.44773865,  101.9615097 , -127.39841461,
+         63.11710358,   92.25268555,    0.41619459,   65.34667969,
+        -38.64624786,  -63.33949661, -120.31084442,   72.39243317,
+        -30.10050392,    0.41394851]), std=array([15.81336498, 10.92682552, 13.26550579, 20.89989662, 13.00571728,
+       10.26466179,  0.49292663, 14.80100727, 24.74328613, 38.572258  ,
+       28.9618721 , 20.34777069, 45.50786209,  0.49253947]), q01=array([ 104.04618768,   50.47991265,   59.30356053, -172.62419567,
+         36.58826782,   66.93266426,    0.        ,    4.709911  ,
+        -88.47462677, -119.40003717, -172.71960809,   19.19679801,
+        -93.23660012,    0.        ]), q99=array([165.92560782, 102.97491192, 123.83111063, -81.63093236,
+        94.34963699, 112.18586049,   0.9998    ,  96.35565417,
+         9.48065167,  15.53365869, -41.02859574, 115.06319197,
+        59.09219988,   0.9998    ])), 'actions': NormStats(mean=array([ 139.18800354,   75.94088745,  101.73760223, -127.24307251,
+         63.0557251 ,   92.43154144,    0.41634157,   65.35092926,
+        -38.30076218,  -63.8162117 , -120.39583588,   72.17570496,
+        -30.33089828,    0.41409522]), std=array([15.75787258, 11.35807419, 13.69883919, 21.17857933, 12.89767838,
+       10.19430351,  0.4929516 , 14.83927536, 24.4127388 , 38.94703674,
+       28.93242073, 20.13688469, 45.72001648,  0.4925651 ]), q01=array([ 102.91445004,   50.49568165,   57.52349019, -172.62419567,
+         36.58826782,   67.13062225,    0.        ,    4.6758166 ,
+        -88.45041637, -120.07446478, -172.71960809,   19.19679801,
+        -94.05140012,    0.        ]), q99=array([165.95889423, 104.70950187, 123.83111063, -80.48350363,
+        93.25087383, 112.25184648,   0.9998    ,  96.35565417,
+         9.48065167,  15.38913849, -41.02859574, 115.06319197,
+        59.13099988,   0.9998    ]))}, repack_transforms=Group(inputs=[RepackTransform(structure={'observation/state': 'observation.state', 'observation/workspace_image': 'observation.images.workspace', 'observation/left_wrist_image': 'observation.images.left_wrist', 'observation/right_wrist_image': 'observation.images.right_wrist', 'observation/chest_image': 'observation.images.chest', 'actions': 'action'})], outputs=()), data_transforms=Group(inputs=[DexInputs(model_type=<ModelType.PI05: 'pi05'>)], outputs=[DexOutputs(action_dim=14)]), model_transforms=Group(inputs=[InjectDefaultPrompt(prompt='Use the right arm to pick up the item from the tray, move the item to the center of the packaging machine, and drop the item into the open bag, while the left arm monitors the bag. If the package machine did not close the bag, use the right hand to trigger the package machine sensor to close the bag and return to the initial position, else return to the initial position.'), ResizeImages(height=224, width=224), TokenizePrompt(tokenizer=<openpi.models.tokenizer.PaligemmaTokenizer object at 0x7a3dc1489390>, discrete_state_input=True), PadStatesAndActions(model_action_dim=32)], outputs=()), use_quantile_norm=True, action_sequence_keys=('action',), prompt_from_task=False, lerobot_root='/home/richtech/datas/lerobot', rlds_data_dir=None, action_space=None, datasets=()) (892175:data_loader.py:244)
+12:18:00.409 [W]
+The dataset you requested (lerobots) is in 2.0 format.
+While current version of LeRobot is backward-compatible with it, the version of your dataset still uses global
+stats instead of per-episode stats. Update your dataset stats to the new format using this command:
+```
+python lerobot/common/datasets/v21/convert_dataset_v20_to_v21.py --repo-id=lerobots
+```
+
+If you encounter a problem, contact LeRobot maintainers on [Discord](https://discord.com/invite/s3KuuzsPFb)
+or open an [issue on GitHub](https://github.com/huggingface/lerobot/issues/new/choose).
+ (892175:utils.py:303)
+12:18:00.410 [W]
+The dataset you requested (lerobots) is in 2.0 format.
+While current version of LeRobot is backward-compatible with it, the version of your dataset still uses global
+stats instead of per-episode stats. Update your dataset stats to the new format using this command:
+```
+python lerobot/common/datasets/v21/convert_dataset_v20_to_v21.py --repo-id=lerobots
+```
+
+If you encounter a problem, contact LeRobot maintainers on [Discord](https://discord.com/invite/s3KuuzsPFb)
+or open an [issue on GitHub](https://github.com/huggingface/lerobot/issues/new/choose).
+ (892175:utils.py:303)
+Resolving data files: 100%|███████████████| 179/179 [00:00<00:00, 920074.04it/s]
+12:18:01.082 [I] local_batch_size: 16                                                             (892175:data_loader.py:325)
+12:18:05.318 [I] Initialized data loader:
+[0].images['base_0_rgb']: (16, 224, 224, 3)@float32
+[0].images['chest_0_rgb']: (16, 224, 224, 3)@float32
+[0].images['left_wrist_0_rgb']: (16, 224, 224, 3)@float32
+[0].images['right_wrist_0_rgb']: (16, 224, 224, 3)@float32
+[0].image_masks['base_0_rgb']: (16,)@bool
+[0].image_masks['chest_0_rgb']: (16,)@bool
+[0].image_masks['left_wrist_0_rgb']: (16,)@bool
+[0].image_masks['right_wrist_0_rgb']: (16,)@bool
+[0].state: (16, 32)@float32
+[0].tokenized_prompt: (16, 200)@int32
+[0].tokenized_prompt_mask: (16, 200)@bool
+[1]: (16, 10, 32)@float32 (892175:train.py:227)
+12:18:06.007 [I] Created BasePyTreeCheckpointHandler: use_ocdbt=True, use_zarr3=False, pytree_metadata_options=PyTreeMetadataOptions(support_rich_types=False), array_metadata_store=<orbax.checkpoint._src.metadata.array_metadata_store.Store object at 0x7a3f0dc956d0> (892175:base_pytree_checkpoint_handler.py:334)
+12:18:06.018 [I] Restoring checkpoint from /home/richtech/.cache/openpi/openpi-assets/checkpoints/pi05_base/params. (892175:checkpointer.py:298)
+12:18:09.259 [I] [process=0] /jax/checkpoint/read/bytes_per_sec: 3.9 GiB/s (total bytes: 12.5 GiB) (time elapsed: 3 seconds) (per-host) (892175:base_pytree_checkpoint_handler.py:114)
+12:18:09.259 [I] Finished restoring checkpoint in 3.24 seconds from /home/richtech/.cache/openpi/openpi-assets/checkpoints/pi05_base/params. (892175:checkpointer.py:309)
+12:18:12.469 [I] Initialized train state:
+['PaliGemma']['img']['Transformer']['encoder_norm']['bias'].value: (1152,)@float32
+['PaliGemma']['img']['Transformer']['encoder_norm']['scale'].value: (1152,)@float32
+['PaliGemma']['img']['Transformer']['encoderblock']['LayerNorm_0']['bias'].value: (27, 1152)@float32
+['PaliGemma']['img']['Transformer']['encoderblock']['LayerNorm_0']['scale'].value: (27, 1152)@float32
+['PaliGemma']['img']['Transformer']['encoderblock']['LayerNorm_1']['bias'].value: (27, 1152)@float32
+['PaliGemma']['img']['Transformer']['encoderblock']['LayerNorm_1']['scale'].value: (27, 1152)@float32
+['PaliGemma']['img']['Transformer']['encoderblock']['MlpBlock_0']['Dense_0']['bias'].value: (27, 4304)@float32
+['PaliGemma']['img']['Transformer']['encoderblock']['MlpBlock_0']['Dense_0']['kernel'].value: (27, 1152, 4304)@float32
+['PaliGemma']['img']['Transformer']['encoderblock']['MlpBlock_0']['Dense_1']['bias'].value: (27, 1152)@float32
+['PaliGemma']['img']['Transformer']['encoderblock']['MlpBlock_0']['Dense_1']['kernel'].value: (27, 4304, 1152)@float32
+['PaliGemma']['img']['Transformer']['encoderblock']['MultiHeadDotProductAttention_0']['key']['bias'].value: (27, 16, 72)@float32
+['PaliGemma']['img']['Transformer']['encoderblock']['MultiHeadDotProductAttention_0']['key']['kernel'].value: (27, 1152, 16, 72)@float32
+['PaliGemma']['img']['Transformer']['encoderblock']['MultiHeadDotProductAttention_0']['out']['bias'].value: (27, 1152)@float32
+['PaliGemma']['img']['Transformer']['encoderblock']['MultiHeadDotProductAttention_0']['out']['kernel'].value: (27, 16, 72, 1152)@float32
+['PaliGemma']['img']['Transformer']['encoderblock']['MultiHeadDotProductAttention_0']['query']['bias'].value: (27, 16, 72)@float32
+['PaliGemma']['img']['Transformer']['encoderblock']['MultiHeadDotProductAttention_0']['query']['kernel'].value: (27, 1152, 16, 72)@float32
+['PaliGemma']['img']['Transformer']['encoderblock']['MultiHeadDotProductAttention_0']['value']['bias'].value: (27, 16, 72)@float32
+['PaliGemma']['img']['Transformer']['encoderblock']['MultiHeadDotProductAttention_0']['value']['kernel'].value: (27, 1152, 16, 72)@float32
+['PaliGemma']['img']['embedding']['bias'].value: (1152,)@float32
+['PaliGemma']['img']['embedding']['kernel'].value: (14, 14, 3, 1152)@float32
+['PaliGemma']['img']['head']['bias'].value: (2048,)@float32
+['PaliGemma']['img']['head']['kernel'].value: (1152, 2048)@float32
+['PaliGemma']['img']['pos_embedding'].value: (1, 256, 1152)@float32
+['PaliGemma']['llm']['embedder']['input_embedding'].value: (257152, 2048)@bfloat16
+['PaliGemma']['llm']['final_norm']['scale'].value: (2048,)@bfloat16
+['PaliGemma']['llm']['final_norm_1']['Dense_0']['bias'].value: (3072,)@bfloat16
+['PaliGemma']['llm']['final_norm_1']['Dense_0']['kernel'].value: (1024, 3072)@bfloat16
+['PaliGemma']['llm']['layers']['attn']['attn_vec_einsum']['lora_a'].value: (18, 8, 256, 16)@float32
+['PaliGemma']['llm']['layers']['attn']['attn_vec_einsum']['lora_b'].value: (18, 8, 16, 2048)@float32
+['PaliGemma']['llm']['layers']['attn']['attn_vec_einsum']['w'].value: (18, 8, 256, 2048)@bfloat16
+['PaliGemma']['llm']['layers']['attn']['attn_vec_einsum_1']['lora_a'].value: (18, 8, 256, 32)@float32
+['PaliGemma']['llm']['layers']['attn']['attn_vec_einsum_1']['lora_b'].value: (18, 8, 32, 1024)@float32
+['PaliGemma']['llm']['layers']['attn']['attn_vec_einsum_1']['w'].value: (18, 8, 256, 1024)@bfloat16
+['PaliGemma']['llm']['layers']['attn']['kv_einsum']['lora_a'].value: (18, 2, 1, 2048, 16)@float32
+['PaliGemma']['llm']['layers']['attn']['kv_einsum']['lora_b'].value: (18, 2, 1, 16, 256)@float32
+['PaliGemma']['llm']['layers']['attn']['kv_einsum']['w'].value: (18, 2, 1, 2048, 256)@bfloat16
+['PaliGemma']['llm']['layers']['attn']['kv_einsum_1']['lora_a'].value: (18, 2, 1, 1024, 32)@float32
+['PaliGemma']['llm']['layers']['attn']['kv_einsum_1']['lora_b'].value: (18, 2, 1, 32, 256)@float32
+['PaliGemma']['llm']['layers']['attn']['kv_einsum_1']['w'].value: (18, 2, 1, 1024, 256)@bfloat16
+['PaliGemma']['llm']['layers']['attn']['q_einsum']['lora_a'].value: (18, 8, 2048, 16)@float32
+['PaliGemma']['llm']['layers']['attn']['q_einsum']['lora_b'].value: (18, 8, 16, 256)@float32
+['PaliGemma']['llm']['layers']['attn']['q_einsum']['w'].value: (18, 8, 2048, 256)@bfloat16
+['PaliGemma']['llm']['layers']['attn']['q_einsum_1']['lora_a'].value: (18, 8, 1024, 32)@float32
+['PaliGemma']['llm']['layers']['attn']['q_einsum_1']['lora_b'].value: (18, 8, 32, 256)@float32
+['PaliGemma']['llm']['layers']['attn']['q_einsum_1']['w'].value: (18, 8, 1024, 256)@bfloat16
+['PaliGemma']['llm']['layers']['mlp']['gating_einsum'].value: (18, 2, 2048, 16384)@bfloat16
+['PaliGemma']['llm']['layers']['mlp']['gating_einsum_lora_a'].value: (18, 2, 2048, 16)@float32
+['PaliGemma']['llm']['layers']['mlp']['gating_einsum_lora_b'].value: (18, 2, 16, 16384)@float32
+['PaliGemma']['llm']['layers']['mlp']['linear'].value: (18, 16384, 2048)@bfloat16
+['PaliGemma']['llm']['layers']['mlp']['linear_lora_a'].value: (18, 16384, 16)@float32
+['PaliGemma']['llm']['layers']['mlp']['linear_lora_b'].value: (18, 16, 2048)@float32
+['PaliGemma']['llm']['layers']['mlp_1']['gating_einsum'].value: (18, 2, 1024, 4096)@bfloat16
+['PaliGemma']['llm']['layers']['mlp_1']['gating_einsum_lora_a'].value: (18, 2, 1024, 32)@float32
+['PaliGemma']['llm']['layers']['mlp_1']['gating_einsum_lora_b'].value: (18, 2, 32, 4096)@float32
+['PaliGemma']['llm']['layers']['mlp_1']['linear'].value: (18, 4096, 1024)@bfloat16
+['PaliGemma']['llm']['layers']['mlp_1']['linear_lora_a'].value: (18, 4096, 32)@float32
+['PaliGemma']['llm']['layers']['mlp_1']['linear_lora_b'].value: (18, 32, 1024)@float32
+['PaliGemma']['llm']['layers']['pre_attention_norm']['scale'].value: (18, 2048)@bfloat16
+['PaliGemma']['llm']['layers']['pre_attention_norm_1']['Dense_0']['bias'].value: (18, 3072)@bfloat16
+['PaliGemma']['llm']['layers']['pre_attention_norm_1']['Dense_0']['kernel'].value: (18, 1024, 3072)@bfloat16
+['PaliGemma']['llm']['layers']['pre_ffw_norm']['scale'].value: (18, 2048)@bfloat16
+['PaliGemma']['llm']['layers']['pre_ffw_norm_1']['Dense_0']['bias'].value: (18, 3072)@bfloat16
+['PaliGemma']['llm']['layers']['pre_ffw_norm_1']['Dense_0']['kernel'].value: (18, 1024, 3072)@bfloat16
+['action_in_proj']['bias'].value: (1024,)@float32
+['action_in_proj']['kernel'].value: (32, 1024)@float32
+['action_out_proj']['bias'].value: (32,)@float32
+['action_out_proj']['kernel'].value: (1024, 32)@float32
+['time_mlp_in']['bias'].value: (1024,)@float32
+['time_mlp_in']['kernel'].value: (1024, 1024)@float32
+['time_mlp_out']['bias'].value: (1024,)@float32
+['time_mlp_out']['kernel'].value: (1024, 1024)@float32 (892175:train.py:238)
+                                                                                
+Step 0: grad_norm=0.6463, loss=0.0620, param_norm=1803.8630
+Step 50: grad_norm=0.3589, loss=0.0549, param_norm=1803.8629
+Step 100: grad_norm=0.2010, loss=0.0427, param_norm=1803.8629
+Step 150: grad_norm=0.1921, loss=0.0392, param_norm=1803.8630
+Step 200: grad_norm=0.1818, loss=0.0376, param_norm=1803.8635
+Step 250: grad_norm=0.1669, loss=0.0355, param_norm=1803.8646
+Step 300: grad_norm=0.1738, loss=0.0345, param_norm=1803.8662
+Step 350: grad_norm=0.1581, loss=0.0310, param_norm=1803.8684
+Step 400: grad_norm=0.1426, loss=0.0304, param_norm=1803.8716
+Step 450: grad_norm=0.1640, loss=0.0290, param_norm=1803.8752
+Step 500: grad_norm=0.1523, loss=0.0265, param_norm=1803.8800
+Step 550: grad_norm=0.1505, loss=0.0261, param_norm=1803.8853
+Step 600: grad_norm=0.1429, loss=0.0238, param_norm=1803.8906
+Step 650: grad_norm=0.1384, loss=0.0234, param_norm=1803.8953
+Step 700: grad_norm=0.1225, loss=0.0213, param_norm=1803.9003
+Step 750: grad_norm=0.1420, loss=0.0239, param_norm=1803.9054
+Step 800: grad_norm=0.1498, loss=0.0238, param_norm=1803.9106
+Step 850: grad_norm=0.1369, loss=0.0220, param_norm=1803.9158
+Step 900: grad_norm=0.1358, loss=0.0217, param_norm=1803.9203
+Step 950: grad_norm=0.1220, loss=0.0210, param_norm=1803.9247
+Step 1000: grad_norm=0.1293, loss=0.0213, param_norm=1803.9291
+Step 1050: grad_norm=0.1320, loss=0.0216, param_norm=1803.9341
+Step 1100: grad_norm=0.1283, loss=0.0221, param_norm=1803.9392
+Step 1150: grad_norm=0.1123, loss=0.0174, param_norm=1803.9434
+Step 1200: grad_norm=0.1309, loss=0.0208, param_norm=1803.9481
+Step 1250: grad_norm=0.1187, loss=0.0187, param_norm=1803.9528
+Step 1300: grad_norm=0.1138, loss=0.0169, param_norm=1803.9575
+Step 1350: grad_norm=0.1223, loss=0.0193, param_norm=1803.9624
+Step 1400: grad_norm=0.1205, loss=0.0196, param_norm=1803.9672
+Step 1450: grad_norm=0.1193, loss=0.0189, param_norm=1803.9718
+Step 1500: grad_norm=0.1197, loss=0.0179, param_norm=1803.9762
+Step 1550: grad_norm=0.1200, loss=0.0192, param_norm=1803.9810
+Step 1600: grad_norm=0.1248, loss=0.0192, param_norm=1803.9856
+Step 1650: grad_norm=0.1248, loss=0.0191, param_norm=1803.9912
+Step 1700: grad_norm=0.1182, loss=0.0180, param_norm=1803.9958
+Step 1750: grad_norm=0.1143, loss=0.0165, param_norm=1804.0006
+Step 1800: grad_norm=0.1158, loss=0.0181, param_norm=1804.0046
+Step 1850: grad_norm=0.1161, loss=0.0173, param_norm=1804.0090
+Step 1900: grad_norm=0.1112, loss=0.0170, param_norm=1804.0140
+Step 1950: grad_norm=0.1165, loss=0.0175, param_norm=1804.0184
+Step 2000: grad_norm=0.1190, loss=0.0165, param_norm=1804.0234
+Step 2050: grad_norm=0.1245, loss=0.0177, param_norm=1804.0284
+Step 2100: grad_norm=0.1069, loss=0.0156, param_norm=1804.0331
+Step 2150: grad_norm=0.1049, loss=0.0159, param_norm=1804.0377
+Step 2200: grad_norm=0.1134, loss=0.0177, param_norm=1804.0421
+Step 2250: grad_norm=0.1035, loss=0.0161, param_norm=1804.0465
+Step 2300: grad_norm=0.1071, loss=0.0166, param_norm=1804.0510
+Step 2350: grad_norm=0.1073, loss=0.0165, param_norm=1804.0559
+Step 2400: grad_norm=0.1170, loss=0.0158, param_norm=1804.0603
+Step 2450: grad_norm=0.1068, loss=0.0149, param_norm=1804.0649
+Step 2500: grad_norm=0.1181, loss=0.0168, param_norm=1804.0693
+Step 2550: grad_norm=0.1134, loss=0.0181, param_norm=1804.0740
+Step 2600: grad_norm=0.1143, loss=0.0176, param_norm=1804.0781
+Step 2650: grad_norm=0.1104, loss=0.0152, param_norm=1804.0825
+Step 2700: grad_norm=0.1127, loss=0.0165, param_norm=1804.0872
+Step 2750: grad_norm=0.1092, loss=0.0160, param_norm=1804.0916
+Step 2800: grad_norm=0.1125, loss=0.0166, param_norm=1804.0963
+Step 2850: grad_norm=0.1101, loss=0.0164, param_norm=1804.1007
+Step 2900: grad_norm=0.1049, loss=0.0140, param_norm=1804.1052
+Step 2950: grad_norm=0.1075, loss=0.0153, param_norm=1804.1096
+Step 3000: grad_norm=0.1121, loss=0.0159, param_norm=1804.1140
+Step 3050: grad_norm=0.1048, loss=0.0148, param_norm=1804.1180
+Step 3100: grad_norm=0.1057, loss=0.0142, param_norm=1804.1222
+Step 3150: grad_norm=0.1025, loss=0.0145, param_norm=1804.1263
+Step 3200: grad_norm=0.1117, loss=0.0156, param_norm=1804.1306
+Step 3250: grad_norm=0.0995, loss=0.0131, param_norm=1804.1350
+Step 3300: grad_norm=0.1021, loss=0.0147, param_norm=1804.1393
+Step 3350: grad_norm=0.1159, loss=0.0146, param_norm=1804.1440
+Step 3400: grad_norm=0.1044, loss=0.0145, param_norm=1804.1484
+Step 3450: grad_norm=0.1092, loss=0.0160, param_norm=1804.1525
+Step 3500: grad_norm=0.1111, loss=0.0154, param_norm=1804.1565
+Step 3550: grad_norm=0.1026, loss=0.0143, param_norm=1804.1609
+Step 3600: grad_norm=0.1069, loss=0.0139, param_norm=1804.1652
+Step 3650: grad_norm=0.1021, loss=0.0136, param_norm=1804.1691
+Step 3700: grad_norm=0.1048, loss=0.0133, param_norm=1804.1730
+Step 3750: grad_norm=0.1145, loss=0.0151, param_norm=1804.1769
+Step 3800: grad_norm=0.1060, loss=0.0142, param_norm=1804.1812
+Step 3850: grad_norm=0.1042, loss=0.0138, param_norm=1804.1847
+Step 3900: grad_norm=0.1054, loss=0.0141, param_norm=1804.1887
+Step 3950: grad_norm=0.1055, loss=0.0141, param_norm=1804.1931
+Step 4000: grad_norm=0.0994, loss=0.0133, param_norm=1804.1975
+Step 4050: grad_norm=0.0973, loss=0.0129, param_norm=1804.2015
+Step 4100: grad_norm=0.1033, loss=0.0140, param_norm=1804.2056
+Step 4150: grad_norm=0.1032, loss=0.0137, param_norm=1804.2096
+Step 4200: grad_norm=0.1097, loss=0.0148, param_norm=1804.2137
+Step 4250: grad_norm=0.1085, loss=0.0149, param_norm=1804.2181
+Step 4300: grad_norm=0.1066, loss=0.0144, param_norm=1804.2218
+Step 4350: grad_norm=0.1075, loss=0.0151, param_norm=1804.2257
+Step 4400: grad_norm=0.1067, loss=0.0149, param_norm=1804.2296
+Step 4450: grad_norm=0.1096, loss=0.0131, param_norm=1804.2338
+Step 4500: grad_norm=0.1037, loss=0.0116, param_norm=1804.2374
+Step 4550: grad_norm=0.1023, loss=0.0135, param_norm=1804.2412
+Step 4600: grad_norm=0.1054, loss=0.0134, param_norm=1804.2452
+Step 4650: grad_norm=0.1013, loss=0.0124, param_norm=1804.2490
+Step 4700: grad_norm=0.0979, loss=0.0123, param_norm=1804.2528
+Step 4750: grad_norm=0.0969, loss=0.0118, param_norm=1804.2562
+Step 4800: grad_norm=0.0987, loss=0.0128, param_norm=1804.2603
+Step 4850: grad_norm=0.1117, loss=0.0131, param_norm=1804.2640
+Step 4900: grad_norm=0.1006, loss=0.0122, param_norm=1804.2681
+Step 4950: grad_norm=0.1030, loss=0.0140, param_norm=1804.2719
+Step 5000: grad_norm=0.1064, loss=0.0126, param_norm=1804.2754
+18:19:54.523 [I] [process=0] Saving checkpoint at step 5000                                       (892175:checkpoint_manager.py:1408)
+18:19:54.524 [I] [process=0] Started async saving checkpoint to /home/richtech/Documents/GitHub/openpi/checkpoints/pi05_dex_lora_finetune/my_experiment/5000. (892175:async_checkpointer.py:439)
+18:19:54.524 [I] Using ThreadSafeKeyValueSignalingClient                                          (892175:signaling_client.py:332)
+18:19:54.529 [I] Creating tmp directory /home/richtech/Documents/GitHub/openpi/checkpoints/pi05_dex_lora_finetune/my_experiment/5000.orbax-checkpoint-tmp-0 (892175:atomicity.py:144)
+18:19:54.531 [I] Wrote Metadata={'item_handlers': None, 'metrics': {}, 'performance_metrics': {}, 'init_timestamp_nsecs': 1769307594530623240, 'commit_timestamp_nsecs': None, 'custom_metadata': {}}, json={"item_handlers": null, "metrics": {}, "performance_metrics": {}, "init_timestamp_nsecs": 1769307594530623240, "commit_timestamp_nsecs": null, "custom_metadata": {}} to /home/richtech/Documents/GitHub/openpi/checkpoints/pi05_dex_lora_finetune/my_experiment/5000.orbax-checkpoint-tmp-0/_CHECKPOINT_METADATA (892175:checkpoint.py:186)
+18:19:54.534 [I] Creating tmp directory /home/richtech/Documents/GitHub/openpi/checkpoints/pi05_dex_lora_finetune/my_experiment/5000.orbax-checkpoint-tmp-0/assets.orbax-checkpoint-tmp-1 (892175:atomicity.py:144)
+18:19:54.534 [I] Creating tmp directory /home/richtech/Documents/GitHub/openpi/checkpoints/pi05_dex_lora_finetune/my_experiment/5000.orbax-checkpoint-tmp-0/params.orbax-checkpoint-tmp-2 (892175:atomicity.py:144)
+18:19:54.535 [I] Creating tmp directory /home/richtech/Documents/GitHub/openpi/checkpoints/pi05_dex_lora_finetune/my_experiment/5000.orbax-checkpoint-tmp-0/train_state.orbax-checkpoint-tmp-3 (892175:atomicity.py:144)
+18:19:54.537 [I] Transferring arrays to host memory with options: use_replica_parallel=True, enable_pinned_host_transfer=False (892175:replica_slices.py:341)
+18:19:55.463 [I] Transferring arrays to host memory with options: use_replica_parallel=True, enable_pinned_host_transfer=False (892175:replica_slices.py:341)
+18:19:55.464 [I] Array name: 'params.PaliGemma.llm.layers.mlp.gating_einsum.value', global shape: (18, 2, 2048, 16384), write shape: (18, 2, 2048, 16384), chosen chunk shape: (18, 2, 2048, 8192) (892175:tensorstore_utils.py:408)
+18:19:55.478 [I] [process=0][thread=array_type_handler] Wrote 71 array_metadata.ArrayMetadata to /home/richtech/Documents/GitHub/openpi/checkpoints/pi05_dex_lora_finetune/my_experiment/5000.orbax-checkpoint-tmp-0/params.orbax-checkpoint-tmp-2/array_metadatas/process_0 (892175:array_metadata_store.py:198)
+18:19:56.376 [I] [process=0] /jax/checkpoint/write/blocking_bytes_per_sec: 3.9 GiB/s (total bytes: 7.2 GiB) (time elapsed: a second) (per-host) (892175:base_pytree_checkpoint_handler.py:114)
+18:19:56.380 [I] [process=0] /jax/checkpoint/write/blocking_bytes_per_sec: 1.9 GiB/s (total bytes: 3.5 GiB) (time elapsed: a second) (per-host) (892175:base_pytree_checkpoint_handler.py:114)
+18:19:56.383 [I] [process=0][thread=async_save] Background save thread started.                   (892175:async_checkpointer.py:77)
+18:19:56.384 [I] Finished blocking save in 1.86 seconds. Continuing to save asynchronously to /home/richtech/Documents/GitHub/openpi/checkpoints/pi05_dex_lora_finetune/my_experiment/5000. (892175:async_checkpointer.py:548)
+18:19:56.384 [I] [process=0][thread=MainThread][step=5000] Starting CheckpointManager Save Finalize thread=save_finalize (892175:checkpoint_manager.py:1453)
+18:19:56.385 [I] [process=0][thread=save_finalize] Waiting for background save thread=async_save. (892175:async_checkpointer.py:258)
+18:19:56.385 [I] {'step': 5000, 'event_type': 'save', 'directory': '/home/richtech/Documents/GitHub/openpi/checkpoints/pi05_dex_lora_finetune/my_experiment', 'reached_preemption': False, 'preemption_received_at': None, 'synchronous': False, 'wait_for_prev_start_time': 1769307594.5236025, 'wait_for_prev_duration_secs': 0.0001990795135498047, 'checkpointer_blocking_start_time': 1769307594.5239966, 'checkpointer_blocking_duration_secs': 1.8608596324920654, 'get_old_steps_start_time': 1769307596.384877, 'get_old_steps_duration_secs': 4.291534423828125e-06, 'checkpoint_manager_blocking_start_time': 1769307594.5235236, 'checkpoint_manager_blocking_duration_secs': 1.8618519306182861} (892175:standard_logger.py:34)
+ 25%|████████▎                        | 5001/20000 [6:01:43<23:55:32,  5.74s/it]18:19:56.390 [I] [process=0][thread=array_type_handler] Wrote 105 array_metadata.ArrayMetadata to /home/richtech/Documents/GitHub/openpi/checkpoints/pi05_dex_lora_finetune/my_experiment/5000.orbax-checkpoint-tmp-0/train_state.orbax-checkpoint-tmp-3/array_metadatas/process_0 (892175:array_metadata_store.py:198)
+18:19:59.002 [I] [process=0] /jax/checkpoint/write/bytes_per_sec: 1.6 GiB/s (total bytes: 7.2 GiB) (time elapsed: 4 seconds) (per-host) (892175:base_pytree_checkpoint_handler.py:114)
+18:19:59.003 [I] [process=0] /jax/checkpoint/write/bytes_per_sec: 796.3 MiB/s (total bytes: 3.5 GiB) (time elapsed: 4 seconds) (per-host) (892175:base_pytree_checkpoint_handler.py:114)
+18:19:59.003 [I] [process=0][thread=async_save] 5 Handler Commit operations completed.            (892175:async_checkpointer.py:87)
+18:19:59.003 [I] Read Metadata={'item_handlers': None, 'metrics': {}, 'performance_metrics': {}, 'init_timestamp_nsecs': 1769307594530623240, 'commit_timestamp_nsecs': None, 'custom_metadata': {}} from /home/richtech/Documents/GitHub/openpi/checkpoints/pi05_dex_lora_finetune/my_experiment/5000.orbax-checkpoint-tmp-0/_CHECKPOINT_METADATA (892175:checkpoint.py:226)
+18:19:59.003 [I] Renaming /home/richtech/Documents/GitHub/openpi/checkpoints/pi05_dex_lora_finetune/my_experiment/5000.orbax-checkpoint-tmp-0/assets.orbax-checkpoint-tmp-1 to /home/richtech/Documents/GitHub/openpi/checkpoints/pi05_dex_lora_finetune/my_experiment/5000.orbax-checkpoint-tmp-0/assets (892175:atomicity.py:289)
+18:19:59.004 [I] Updated Metadata={'item_handlers': {'assets': 'openpi.training.checkpoints.CallbackHandler', 'params': 'orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeCheckpointHandler', 'train_state': 'orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeCheckpointHandler'}, 'metrics': {}, 'performance_metrics': {}, 'init_timestamp_nsecs': 1769307594530623240, 'commit_timestamp_nsecs': None, 'custom_metadata': {}} to /home/richtech/Documents/GitHub/openpi/checkpoints/pi05_dex_lora_finetune/my_experiment/5000.orbax-checkpoint-tmp-0/_CHECKPOINT_METADATA (892175:checkpoint.py:245)
+18:19:59.005 [I] [process=0][thread=async_save] Skipped cross-host ArrayMetadata validation because only one process is found: process_index=0. (892175:array_metadata_store.py:362)
+18:19:59.028 [I] Renaming /home/richtech/Documents/GitHub/openpi/checkpoints/pi05_dex_lora_finetune/my_experiment/5000.orbax-checkpoint-tmp-0/train_state.orbax-checkpoint-tmp-3 to /home/richtech/Documents/GitHub/openpi/checkpoints/pi05_dex_lora_finetune/my_experiment/5000.orbax-checkpoint-tmp-0/train_state (892175:atomicity.py:289)
+18:19:59.029 [I] [process=0][thread=async_save] Skipped cross-host ArrayMetadata validation because only one process is found: process_index=0. (892175:array_metadata_store.py:362)
+18:19:59.050 [I] Renaming /home/richtech/Documents/GitHub/openpi/checkpoints/pi05_dex_lora_finetune/my_experiment/5000.orbax-checkpoint-tmp-0/params.orbax-checkpoint-tmp-2 to /home/richtech/Documents/GitHub/openpi/checkpoints/pi05_dex_lora_finetune/my_experiment/5000.orbax-checkpoint-tmp-0/params (892175:atomicity.py:289)
+18:19:59.050 [I] Renaming /home/richtech/Documents/GitHub/openpi/checkpoints/pi05_dex_lora_finetune/my_experiment/5000.orbax-checkpoint-tmp-0 to /home/richtech/Documents/GitHub/openpi/checkpoints/pi05_dex_lora_finetune/my_experiment/5000 (892175:atomicity.py:289)
+18:19:59.050 [I] [process=0][thread=async_save] Finished saving checkpoint (finalized tmp dir) to `/home/richtech/Documents/GitHub/openpi/checkpoints/pi05_dex_lora_finetune/my_experiment/5000`. (892175:atomicity.py:573)
+18:19:59.050 [I] Finished asynchronous save (blocking + background) in 4.53 seconds to /home/richtech/Documents/GitHub/openpi/checkpoints/pi05_dex_lora_finetune/my_experiment/5000 (892175:async_checkpointer.py:412)
+18:19:59.051 [I] [process=0][thread=async_save] Background save thread done.                      (892175:async_checkpointer.py:143)
+18:19:59.051 [I] [process=0][thread=save_finalize] Done with waiting for background save thread=async_save. (892175:async_checkpointer.py:266)
+18:19:59.051 [I] [process=0][thread=save_finalize] No errors found in background save thread=async_save. (892175:async_checkpointer.py:276)
+18:19:59.051 [I] [process=0][thread=save_finalize][step=5000] CheckpointManager Save Finalize is syncing with other hosts... (892175:checkpoint_manager.py:2095)
+18:19:59.051 [I] [process=0][thread=save_finalize][step=5000] CheckpointManager Save Finalize is done on all hosts. (892175:checkpoint_manager.py:2110)
+                                                                                
+Step 5050: grad_norm=0.1031, loss=0.0120, param_norm=1804.2799
+Step 5100: grad_norm=0.1003, loss=0.0121, param_norm=1804.2834
+Step 5150: grad_norm=0.1014, loss=0.0120, param_norm=1804.2866
+Step 5200: grad_norm=0.1066, loss=0.0137, param_norm=1804.2903
+Step 5250: grad_norm=0.1007, loss=0.0129, param_norm=1804.2941
+Step 5300: grad_norm=0.1043, loss=0.0134, param_norm=1804.2975
+Step 5350: grad_norm=0.1079, loss=0.0126, param_norm=1804.3008
+Step 5400: grad_norm=0.0996, loss=0.0123, param_norm=1804.3041
+Step 5450: grad_norm=0.1092, loss=0.0133, param_norm=1804.3080
+Step 5500: grad_norm=0.1014, loss=0.0118, param_norm=1804.3115
+Step 5550: grad_norm=0.0950, loss=0.0114, param_norm=1804.3149
+Step 5600: grad_norm=0.1111, loss=0.0135, param_norm=1804.3181
+Step 5650: grad_norm=0.0999, loss=0.0119, param_norm=1804.3217
+Step 5700: grad_norm=0.1060, loss=0.0119, param_norm=1804.3253
+Step 5750: grad_norm=0.1053, loss=0.0126, param_norm=1804.3287
+Step 5800: grad_norm=0.1130, loss=0.0124, param_norm=1804.3322
+Step 5850: grad_norm=0.1069, loss=0.0132, param_norm=1804.3353
+Step 5900: grad_norm=0.0978, loss=0.0104, param_norm=1804.3390
+Step 5950: grad_norm=0.1063, loss=0.0123, param_norm=1804.3424
+Step 6000: grad_norm=0.1012, loss=0.0113, param_norm=1804.3452
+Step 6050: grad_norm=0.1030, loss=0.0120, param_norm=1804.3488
+Step 6100: grad_norm=0.1116, loss=0.0133, param_norm=1804.3522
+Step 6150: grad_norm=0.1147, loss=0.0127, param_norm=1804.3556
+Step 6200: grad_norm=0.1109, loss=0.0138, param_norm=1804.3588
+Step 6250: grad_norm=0.1019, loss=0.0118, param_norm=1804.3622
+Step 6300: grad_norm=0.1140, loss=0.0121, param_norm=1804.3652
+Step 6350: grad_norm=0.0943, loss=0.0105, param_norm=1804.3684
+Step 6400: grad_norm=0.0977, loss=0.0109, param_norm=1804.3711
+Step 6450: grad_norm=0.0982, loss=0.0097, param_norm=1804.3737
+Step 6500: grad_norm=0.1177, loss=0.0123, param_norm=1804.3772
+Step 6550: grad_norm=0.0998, loss=0.0102, param_norm=1804.3800
+Step 6600: grad_norm=0.0994, loss=0.0101, param_norm=1804.3829
+Step 6650: grad_norm=0.0955, loss=0.0098, param_norm=1804.3859
+Step 6700: grad_norm=0.0983, loss=0.0108, param_norm=1804.3890
+Step 6750: grad_norm=0.0996, loss=0.0104, param_norm=1804.3918
+Step 6800: grad_norm=0.1065, loss=0.0112, param_norm=1804.3950
+Step 6850: grad_norm=0.1003, loss=0.0108, param_norm=1804.3981
+Step 6900: grad_norm=0.1065, loss=0.0120, param_norm=1804.4010
+Step 6950: grad_norm=0.1121, loss=0.0121, param_norm=1804.4041
+Step 7000: grad_norm=0.1027, loss=0.0105, param_norm=1804.4069
+Step 7050: grad_norm=0.1001, loss=0.0103, param_norm=1804.4097
+Step 7100: grad_norm=0.1028, loss=0.0106, param_norm=1804.4127
+Step 7150: grad_norm=0.1043, loss=0.0106, param_norm=1804.4153
+Step 7200: grad_norm=0.1030, loss=0.0105, param_norm=1804.4182
+Step 7250: grad_norm=0.0954, loss=0.0102, param_norm=1804.4209
+Step 7300: grad_norm=0.0894, loss=0.0095, param_norm=1804.4238
+Step 7350: grad_norm=0.1027, loss=0.0114, param_norm=1804.4265
+Step 7400: grad_norm=0.0991, loss=0.0098, param_norm=1804.4291
+Step 7450: grad_norm=0.1112, loss=0.0109, param_norm=1804.4315
+Step 7500: grad_norm=0.1068, loss=0.0109, param_norm=1804.4342
+Step 7550: grad_norm=0.1024, loss=0.0108, param_norm=1804.4365
+Step 7600: grad_norm=0.0958, loss=0.0095, param_norm=1804.4390
+Step 7650: grad_norm=0.1067, loss=0.0103, param_norm=1804.4415
+Step 7700: grad_norm=0.1069, loss=0.0109, param_norm=1804.4440
+Step 7750: grad_norm=0.1036, loss=0.0103, param_norm=1804.4462
+Step 7800: grad_norm=0.1014, loss=0.0111, param_norm=1804.4490
+Step 7850: grad_norm=0.0931, loss=0.0089, param_norm=1804.4515
+Step 7900: grad_norm=0.1038, loss=0.0105, param_norm=1804.4537
+Step 7950: grad_norm=0.0995, loss=0.0102, param_norm=1804.4565
+Step 8000: grad_norm=0.0922, loss=0.0090, param_norm=1804.4590
+Step 8050: grad_norm=0.0997, loss=0.0099, param_norm=1804.4615
+Step 8100: grad_norm=0.0983, loss=0.0098, param_norm=1804.4635
+Step 8150: grad_norm=0.1013, loss=0.0093, param_norm=1804.4661
+Step 8200: grad_norm=0.1041, loss=0.0095, param_norm=1804.4684
+Step 8250: grad_norm=0.1032, loss=0.0100, param_norm=1804.4706
+Step 8300: grad_norm=0.1006, loss=0.0099, param_norm=1804.4729
+Step 8350: grad_norm=0.1003, loss=0.0093, param_norm=1804.4751
+Step 8400: grad_norm=0.0960, loss=0.0094, param_norm=1804.4774
+Step 8450: grad_norm=0.0995, loss=0.0099, param_norm=1804.4796
+Step 8500: grad_norm=0.1149, loss=0.0103, param_norm=1804.4819
+Step 8550: grad_norm=0.1063, loss=0.0103, param_norm=1804.4844
+Step 8600: grad_norm=0.0985, loss=0.0093, param_norm=1804.4862
+Step 8650: grad_norm=0.1086, loss=0.0108, param_norm=1804.4884
+Step 8700: grad_norm=0.1102, loss=0.0110, param_norm=1804.4906
+Step 8750: grad_norm=0.1061, loss=0.0095, param_norm=1804.4928
+Step 8800: grad_norm=0.0945, loss=0.0091, param_norm=1804.4944
+Step 8850: grad_norm=0.1014, loss=0.0103, param_norm=1804.4963
+Step 8900: grad_norm=0.1003, loss=0.0099, param_norm=1804.4984
+Step 8950: grad_norm=0.0965, loss=0.0091, param_norm=1804.5002
+Step 9000: grad_norm=0.1090, loss=0.0099, param_norm=1804.5024
+Step 9050: grad_norm=0.1008, loss=0.0098, param_norm=1804.5037
+Step 9100: grad_norm=0.0988, loss=0.0096, param_norm=1804.5051
+Step 9150: grad_norm=0.0946, loss=0.0097, param_norm=1804.5068

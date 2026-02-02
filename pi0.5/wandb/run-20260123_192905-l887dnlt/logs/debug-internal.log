@@ -1,0 +1,15 @@
+{"time":"2026-01-23T19:29:05.116424524-08:00","level":"INFO","msg":"stream: starting","core version":"0.19.11","symlink path":"/home/richtech/Documents/GitHub/openpi/wandb/run-20260123_192905-l887dnlt/logs/debug-core.log"}
+{"time":"2026-01-23T19:29:05.360367955-08:00","level":"INFO","msg":"created new stream","id":"l887dnlt"}
+{"time":"2026-01-23T19:29:05.36039732-08:00","level":"INFO","msg":"stream: started","id":"l887dnlt"}
+{"time":"2026-01-23T19:29:05.360417447-08:00","level":"INFO","msg":"handler: started","stream_id":"l887dnlt"}
+{"time":"2026-01-23T19:29:05.36043467-08:00","level":"INFO","msg":"writer: Do: started","stream_id":"l887dnlt"}
+{"time":"2026-01-23T19:29:05.360425903-08:00","level":"INFO","msg":"sender: started","stream_id":"l887dnlt"}
+{"time":"2026-01-23T19:29:05.64789744-08:00","level":"INFO","msg":"Starting system monitor"}
+{"time":"2026-01-23T19:29:34.718534335-08:00","level":"INFO","msg":"stream: closing","id":"l887dnlt"}
+{"time":"2026-01-23T19:29:34.718572206-08:00","level":"INFO","msg":"Stopping system monitor"}
+{"time":"2026-01-23T19:29:34.718652035-08:00","level":"INFO","msg":"Stopped system monitor"}
+{"time":"2026-01-23T19:29:35.267632674-08:00","level":"INFO","msg":"fileTransfer: Close: file transfer manager closed"}
+{"time":"2026-01-23T19:29:35.466925665-08:00","level":"INFO","msg":"handler: closed","stream_id":"l887dnlt"}
+{"time":"2026-01-23T19:29:35.466943278-08:00","level":"INFO","msg":"writer: Close: closed","stream_id":"l887dnlt"}
+{"time":"2026-01-23T19:29:35.466990497-08:00","level":"INFO","msg":"sender: closed","stream_id":"l887dnlt"}
+{"time":"2026-01-23T19:29:35.467007338-08:00","level":"INFO","msg":"stream: closed","id":"l887dnlt"}

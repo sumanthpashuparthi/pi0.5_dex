@@ -1,0 +1,7 @@
+{"time":"2026-01-23T19:48:59.897140417-08:00","level":"INFO","msg":"stream: starting","core version":"0.19.11","symlink path":"/home/richtech/Documents/GitHub/openpi/wandb/run-20260123_194859-vhwnwp2x/logs/debug-core.log"}
+{"time":"2026-01-23T19:49:00.235898835-08:00","level":"INFO","msg":"created new stream","id":"vhwnwp2x"}
+{"time":"2026-01-23T19:49:00.235917241-08:00","level":"INFO","msg":"stream: started","id":"vhwnwp2x"}
+{"time":"2026-01-23T19:49:00.235952819-08:00","level":"INFO","msg":"sender: started","stream_id":"vhwnwp2x"}
+{"time":"2026-01-23T19:49:00.235952809-08:00","level":"INFO","msg":"writer: Do: started","stream_id":"vhwnwp2x"}
+{"time":"2026-01-23T19:49:00.235975503-08:00","level":"INFO","msg":"handler: started","stream_id":"vhwnwp2x"}
+{"time":"2026-01-23T19:49:00.674245344-08:00","level":"INFO","msg":"Starting system monitor"}

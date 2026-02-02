@@ -1,0 +1,10 @@
+{"time":"2026-01-23T20:00:51.778876387-08:00","level":"INFO","msg":"stream: starting","core version":"0.19.11","symlink path":"/home/richtech/Documents/GitHub/openpi/wandb/run-20260123_200051-vypy5kk5/logs/debug-core.log"}
+{"time":"2026-01-23T20:00:52.022250653-08:00","level":"INFO","msg":"created new stream","id":"vypy5kk5"}
+{"time":"2026-01-23T20:00:52.022267024-08:00","level":"INFO","msg":"stream: started","id":"vypy5kk5"}
+{"time":"2026-01-23T20:00:52.022283114-08:00","level":"INFO","msg":"handler: started","stream_id":"vypy5kk5"}
+{"time":"2026-01-23T20:00:52.022292872-08:00","level":"INFO","msg":"sender: started","stream_id":"vypy5kk5"}
+{"time":"2026-01-23T20:00:52.022311016-08:00","level":"INFO","msg":"writer: Do: started","stream_id":"vypy5kk5"}
+{"time":"2026-01-23T20:00:52.298437413-08:00","level":"INFO","msg":"Starting system monitor"}
+{"time":"2026-01-23T20:16:42.368167361-08:00","level":"INFO","msg":"stream: closing","id":"vypy5kk5"}
+{"time":"2026-01-23T20:16:42.368196525-08:00","level":"INFO","msg":"Stopping system monitor"}
+{"time":"2026-01-23T20:16:42.368232753-08:00","level":"INFO","msg":"Stopped system monitor"}

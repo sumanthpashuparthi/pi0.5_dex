@@ -1,0 +1,40 @@
+12:15:02.456 [I] Norm stats not found in /home/richtech/datas/lerobot, skipping.                  (888783:config.py:202)
+12:15:02.456 [I] data_config: DataConfig(repo_id='lerobots', asset_id='lerobot', norm_stats=None, repack_transforms=Group(inputs=[RepackTransform(structure={'observation/state': 'observation.state', 'observation/workspace_image': 'observation.images.workspace', 'observation/left_wrist_image': 'observation.images.left_wrist', 'observation/right_wrist_image': 'observation.images.right_wrist', 'observation/chest_image': 'observation.images.chest', 'actions': 'action'})], outputs=()), data_transforms=Group(inputs=[DexInputs(model_type=<ModelType.PI05: 'pi05'>)], outputs=[DexOutputs(action_dim=14)]), model_transforms=Group(inputs=[InjectDefaultPrompt(prompt='Use the right arm to pick up the item from the tray, move the item to the center of the packaging machine, and drop the item into the open bag, while the left arm monitors the bag. If the package machine did not close the bag, use the right hand to trigger the package machine sensor to close the bag and return to the initial position, else return to the initial position.'), ResizeImages(height=224, width=224), TokenizePrompt(tokenizer=<openpi.models.tokenizer.PaligemmaTokenizer object at 0x74da91a23f90>, discrete_state_input=True), PadStatesAndActions(model_action_dim=32)], outputs=()), use_quantile_norm=True, action_sequence_keys=('action',), prompt_from_task=False, lerobot_root='/home/richtech/datas/lerobot', rlds_data_dir=None, action_space=None, datasets=()) (888783:data_loader.py:244)
+12:15:02.456 [W]
+The dataset you requested (lerobots) is in 2.0 format.
+While current version of LeRobot is backward-compatible with it, the version of your dataset still uses global
+stats instead of per-episode stats. Update your dataset stats to the new format using this command:
+```
+python lerobot/common/datasets/v21/convert_dataset_v20_to_v21.py --repo-id=lerobots
+```
+
+If you encounter a problem, contact LeRobot maintainers on [Discord](https://discord.com/invite/s3KuuzsPFb)
+or open an [issue on GitHub](https://github.com/huggingface/lerobot/issues/new/choose).
+ (888783:utils.py:303)
+12:15:02.457 [W]
+The dataset you requested (lerobots) is in 2.0 format.
+While current version of LeRobot is backward-compatible with it, the version of your dataset still uses global
+stats instead of per-episode stats. Update your dataset stats to the new format using this command:
+```
+python lerobot/common/datasets/v21/convert_dataset_v20_to_v21.py --repo-id=lerobots
+```
+
+If you encounter a problem, contact LeRobot maintainers on [Discord](https://discord.com/invite/s3KuuzsPFb)
+or open an [issue on GitHub](https://github.com/huggingface/lerobot/issues/new/choose).
+ (888783:utils.py:303)
+Resolving data files: 100%|███████████████████████████████████| 179/179 [00:00<00:00, 1069487.77it/s]
+Traceback (most recent call last):
+  File "/home/richtech/Documents/GitHub/openpi/scripts/train.py", line 280, in <module>
+    main(_config.cli())
+  File "/home/richtech/Documents/GitHub/openpi/scripts/train.py", line 220, in main
+    data_loader = _data_loader.create_data_loader(
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/richtech/Documents/GitHub/openpi/src/openpi/training/data_loader.py", line 257, in create_data_loader
+    return create_torch_data_loader(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/richtech/Documents/GitHub/openpi/src/openpi/training/data_loader.py", line 304, in create_torch_data_loader
+    dataset = transform_dataset(dataset, data_config, skip_norm_stats=skip_norm_stats)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/richtech/Documents/GitHub/openpi/src/openpi/training/data_loader.py", line 178, in transform_dataset
+    raise ValueError(
+ValueError: Normalization stats not found. Make sure to run `scripts/compute_norm_stats.py --config-name=<your-config>`.

@@ -1,0 +1,88 @@
+19:12:02.186 [I] Loaded norm stats from /home/richtech/Documents/JetsonInstallationRichtech/lerobots (1536603:config.py:199)
+19:12:02.186 [I] data_config: DataConfig(repo_id='lerobots', asset_id='lerobots', norm_stats={'state': NormStats(mean=array([ 127.77999115,   73.88613129,   82.63161469, -119.81840515,
+         54.40749741,   57.06307602,    0.50914633,   60.88261032,
+        -60.68829346,  -26.86837006,  -65.79004669,   56.44075775,
+        -21.98828888,    0.53048784]), std=array([ 9.10957623,  3.2784214 ,  7.91310215,  8.96210575, 10.9894743 ,
+        6.15747929,  0.53240275,  6.52244091, 17.33168221, 27.09350395,
+        7.30006933, 11.5771656 , 16.53245735,  0.50514156]), q01=array([ 106.33368901,   67.27638672,   60.56418833, -147.78497868,
+         41.3463719 ,   42.22849418,   -1.        ,   47.73510978,
+        -89.71351608,  -93.49470506,  -84.54470419,   31.48792864,
+        -57.85499954,    0.        ]), q99=array([ 142.64690713,   81.51909389,   99.88820607, -103.20469737,
+         84.80438279,   74.97668365,    0.9996    ,   76.65545831,
+        -19.9184307 ,    0.69636499,  -48.9438049 ,   89.18035275,
+          1.488129  ,    0.9996    ])), 'actions': NormStats(mean=array([ 128.10824585,   73.8788147 ,   82.80554962, -120.06422424,
+         53.95788193,   57.0235672 ,    0.50914633,   60.58524323,
+        -60.14470673,  -26.9342556 ,  -65.66501617,   56.14616013,
+        -21.79490089,    0.53048795]), std=array([ 8.78408527,  3.28244019,  7.91597128,  8.76093102, 10.43222427,
+        6.12043428,  0.53240293,  6.31557417, 17.33193588, 27.19903374,
+        7.35975647, 11.01377392, 16.21522713,  0.50514162]), q01=array([ 107.31225704,   67.27638672,   60.57394373, -147.78497868,
+         41.34602231,   42.22849418,   -1.        ,   47.73510978,
+        -89.71351608,  -93.49470506,  -84.54470419,   31.48709778,
+        -57.85499954,    0.        ]), q99=array([ 141.94901365,   81.38208751,   99.88820607, -103.73818638,
+         84.28455671,   74.97668365,    0.9996    ,   76.22390467,
+        -19.9184307 ,    0.67569999,  -48.9438049 ,   89.05994508,
+          1.488129  ,    0.9996    ]))}, repack_transforms=Group(inputs=[RepackTransform(structure={'observation/state': 'observation.state', 'observation/workspace_image': 'observation.images.workspace', 'observation/left_wrist_image': 'observation.images.left_wrist', 'observation/right_wrist_image': 'observation.images.right_wrist', 'observation/chest_image': 'observation.images.chest', 'actions': 'action'})], outputs=()), data_transforms=Group(inputs=[DexInputs(model_type=<ModelType.PI0: 'pi0'>)], outputs=[DexOutputs(action_dim=14)]), model_transforms=Group(inputs=[InjectDefaultPrompt(prompt=None), ResizeImages(height=224, width=224), TokenizePrompt(tokenizer=<openpi.models.tokenizer.PaligemmaTokenizer object at 0x7785aa979010>, discrete_state_input=False), PadStatesAndActions(model_action_dim=32)], outputs=()), use_quantile_norm=False, action_sequence_keys=('action',), prompt_from_task=True, lerobot_root='/home/richtech/Documents/JetsonInstallationRichtech/lerobots', rlds_data_dir=None, action_space=None, datasets=()) (1536603:data_loader.py:244)
+19:12:02.186 [W]
+The dataset you requested (lerobots) is in 2.0 format.
+While current version of LeRobot is backward-compatible with it, the version of your dataset still uses global
+stats instead of per-episode stats. Update your dataset stats to the new format using this command:
+```
+python lerobot/common/datasets/v21/convert_dataset_v20_to_v21.py --repo-id=lerobots
+```
+
+If you encounter a problem, contact LeRobot maintainers on [Discord](https://discord.com/invite/s3KuuzsPFb)
+or open an [issue on GitHub](https://github.com/huggingface/lerobot/issues/new/choose).
+ (1536603:utils.py:303)
+19:12:02.187 [W]
+The dataset you requested (lerobots) is in 2.0 format.
+While current version of LeRobot is backward-compatible with it, the version of your dataset still uses global
+stats instead of per-episode stats. Update your dataset stats to the new format using this command:
+```
+python lerobot/common/datasets/v21/convert_dataset_v20_to_v21.py --repo-id=lerobots
+```
+
+If you encounter a problem, contact LeRobot maintainers on [Discord](https://discord.com/invite/s3KuuzsPFb)
+or open an [issue on GitHub](https://github.com/huggingface/lerobot/issues/new/choose).
+ (1536603:utils.py:303)
+19:12:02.489 [I] local_batch_size: 32                                                             (1536603:data_loader.py:325)
+Traceback (most recent call last):
+  File "/home/richtech/Documents/GitHub/openpi/scripts/train.py", line 280, in <module>
+    main(_config.cli())
+  File "/home/richtech/Documents/GitHub/openpi/scripts/train.py", line 226, in main
+    batch = next(data_iter)
+            ^^^^^^^^^^^^^^^
+  File "/home/richtech/Documents/GitHub/openpi/src/openpi/training/data_loader.py", line 540, in __iter__
+    for batch in self._data_loader:
+  File "/home/richtech/Documents/GitHub/openpi/src/openpi/training/data_loader.py", line 461, in __iter__
+    batch = next(data_iter)
+            ^^^^^^^^^^^^^^^
+  File "/home/richtech/Documents/GitHub/openpi/.venv/lib/python3.11/site-packages/torch/utils/data/dataloader.py", line 733, in __next__
+    data = self._next_data()
+           ^^^^^^^^^^^^^^^^^
+  File "/home/richtech/Documents/GitHub/openpi/.venv/lib/python3.11/site-packages/torch/utils/data/dataloader.py", line 1515, in _next_data
+    return self._process_data(data, worker_id)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/richtech/Documents/GitHub/openpi/.venv/lib/python3.11/site-packages/torch/utils/data/dataloader.py", line 1550, in _process_data
+    data.reraise()
+  File "/home/richtech/Documents/GitHub/openpi/.venv/lib/python3.11/site-packages/torch/_utils.py", line 750, in reraise
+    raise exception
+ValueError: Caught ValueError in DataLoader worker process 0.
+Original Traceback (most recent call last):
+  File "/home/richtech/Documents/GitHub/openpi/.venv/lib/python3.11/site-packages/torch/utils/data/_utils/worker.py", line 349, in _worker_loop
+    data = fetcher.fetch(index)  # type: ignore[possibly-undefined]
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/home/richtech/Documents/GitHub/openpi/.venv/lib/python3.11/site-packages/torch/utils/data/_utils/fetch.py", line 52, in fetch
+    data = [self.dataset[idx] for idx in possibly_batched_index]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/richtech/Documents/GitHub/openpi/.venv/lib/python3.11/site-packages/torch/utils/data/_utils/fetch.py", line 52, in <listcomp>
+    data = [self.dataset[idx] for idx in possibly_batched_index]
+            ~~~~~~~~~~~~^^^^^
+  File "/home/richtech/Documents/GitHub/openpi/src/openpi/training/data_loader.py", line 59, in __getitem__
+    return self._transform(self._dataset[index])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/richtech/Documents/GitHub/openpi/src/openpi/transforms.py", line 70, in __call__
+    data = transform(data)
+           ^^^^^^^^^^^^^^^
+  File "/home/richtech/Documents/GitHub/openpi/src/openpi/transforms.py", line 254, in __call__
+    raise ValueError("Prompt is required")
+ValueError: Prompt is required

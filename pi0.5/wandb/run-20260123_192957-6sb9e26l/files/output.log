@@ -1,0 +1,82 @@
+19:29:57.576 [I] Loaded norm stats from /home/richtech/Documents/JetsonInstallationRichtech/lerobots (1550279:config.py:199)
+19:29:57.577 [I] data_config: DataConfig(repo_id='lerobots', asset_id='lerobots', norm_stats={'state': NormStats(mean=array([ 127.77999115,   73.88613129,   82.63161469, -119.81840515,
+         54.40749741,   57.06307602,    0.50914633,   60.88261032,
+        -60.68829346,  -26.86837006,  -65.79004669,   56.44075775,
+        -21.98828888,    0.53048784]), std=array([ 9.10957623,  3.2784214 ,  7.91310215,  8.96210575, 10.9894743 ,
+        6.15747929,  0.53240275,  6.52244091, 17.33168221, 27.09350395,
+        7.30006933, 11.5771656 , 16.53245735,  0.50514156]), q01=array([ 106.33368901,   67.27638672,   60.56418833, -147.78497868,
+         41.3463719 ,   42.22849418,   -1.        ,   47.73510978,
+        -89.71351608,  -93.49470506,  -84.54470419,   31.48792864,
+        -57.85499954,    0.        ]), q99=array([ 142.64690713,   81.51909389,   99.88820607, -103.20469737,
+         84.80438279,   74.97668365,    0.9996    ,   76.65545831,
+        -19.9184307 ,    0.69636499,  -48.9438049 ,   89.18035275,
+          1.488129  ,    0.9996    ])), 'actions': NormStats(mean=array([ 128.10824585,   73.8788147 ,   82.80554962, -120.06422424,
+         53.95788193,   57.0235672 ,    0.50914633,   60.58524323,
+        -60.14470673,  -26.9342556 ,  -65.66501617,   56.14616013,
+        -21.79490089,    0.53048795]), std=array([ 8.78408527,  3.28244019,  7.91597128,  8.76093102, 10.43222427,
+        6.12043428,  0.53240293,  6.31557417, 17.33193588, 27.19903374,
+        7.35975647, 11.01377392, 16.21522713,  0.50514162]), q01=array([ 107.31225704,   67.27638672,   60.57394373, -147.78497868,
+         41.34602231,   42.22849418,   -1.        ,   47.73510978,
+        -89.71351608,  -93.49470506,  -84.54470419,   31.48709778,
+        -57.85499954,    0.        ]), q99=array([ 141.94901365,   81.38208751,   99.88820607, -103.73818638,
+         84.28455671,   74.97668365,    0.9996    ,   76.22390467,
+        -19.9184307 ,    0.67569999,  -48.9438049 ,   89.05994508,
+          1.488129  ,    0.9996    ]))}, repack_transforms=Group(inputs=[RepackTransform(structure={'observation/state': 'observation.state', 'observation/workspace_image': 'observation.images.workspace', 'observation/left_wrist_image': 'observation.images.left_wrist', 'observation/right_wrist_image': 'observation.images.right_wrist', 'observation/chest_image': 'observation.images.chest', 'actions': 'action'})], outputs=()), data_transforms=Group(inputs=[DexInputs(model_type=<ModelType.PI0: 'pi0'>)], outputs=[DexOutputs(action_dim=14)]), model_transforms=Group(inputs=[InjectDefaultPrompt(prompt='Pick up the item from the tray, move it to the packaging machine in the center, carefully place the item into the packaging bag, and then retract the arm.'), ResizeImages(height=224, width=224), TokenizePrompt(tokenizer=<openpi.models.tokenizer.PaligemmaTokenizer object at 0x7b21d2421bd0>, discrete_state_input=False), PadStatesAndActions(model_action_dim=32)], outputs=()), use_quantile_norm=False, action_sequence_keys=('action',), prompt_from_task=False, lerobot_root='/home/richtech/Documents/JetsonInstallationRichtech/lerobots', rlds_data_dir=None, action_space=None, datasets=()) (1550279:data_loader.py:244)
+19:29:57.577 [W]
+The dataset you requested (lerobots) is in 2.0 format.
+While current version of LeRobot is backward-compatible with it, the version of your dataset still uses global
+stats instead of per-episode stats. Update your dataset stats to the new format using this command:
+```
+python lerobot/common/datasets/v21/convert_dataset_v20_to_v21.py --repo-id=lerobots
+```
+
+If you encounter a problem, contact LeRobot maintainers on [Discord](https://discord.com/invite/s3KuuzsPFb)
+or open an [issue on GitHub](https://github.com/huggingface/lerobot/issues/new/choose).
+ (1550279:utils.py:303)
+19:29:57.578 [W]
+The dataset you requested (lerobots) is in 2.0 format.
+While current version of LeRobot is backward-compatible with it, the version of your dataset still uses global
+stats instead of per-episode stats. Update your dataset stats to the new format using this command:
+```
+python lerobot/common/datasets/v21/convert_dataset_v20_to_v21.py --repo-id=lerobots
+```
+
+If you encounter a problem, contact LeRobot maintainers on [Discord](https://discord.com/invite/s3KuuzsPFb)
+or open an [issue on GitHub](https://github.com/huggingface/lerobot/issues/new/choose).
+ (1550279:utils.py:303)
+19:29:57.889 [I] local_batch_size: 8                                                              (1550279:data_loader.py:325)
+19:30:06.903 [I] Initialized data loader:
+[0].images['base_0_rgb']: (8, 224, 224, 3)@float32
+[0].images['chest_0_rgb']: (8, 224, 224, 3)@float32
+[0].images['left_wrist_0_rgb']: (8, 224, 224, 3)@float32
+[0].images['right_wrist_0_rgb']: (8, 224, 224, 3)@float32
+[0].image_masks['base_0_rgb']: (8,)@bool
+[0].image_masks['chest_0_rgb']: (8,)@bool
+[0].image_masks['left_wrist_0_rgb']: (8,)@bool
+[0].image_masks['right_wrist_0_rgb']: (8,)@bool
+[0].state: (8, 32)@float32
+[0].tokenized_prompt: (8, 48)@int32
+[0].tokenized_prompt_mask: (8, 48)@bool
+[1]: (8, 10, 32)@float32 (1550279:train.py:227)
+19:30:07.568 [I] Created BasePyTreeCheckpointHandler: use_ocdbt=True, use_zarr3=False, pytree_metadata_options=PyTreeMetadataOptions(support_rich_types=False), array_metadata_store=<orbax.checkpoint._src.metadata.array_metadata_store.Store object at 0x7b23201a89d0> (1550279:base_pytree_checkpoint_handler.py:334)
+19:30:07.579 [I] Restoring checkpoint from /home/richtech/.cache/openpi/openpi-assets/checkpoints/pi0_base/params. (1550279:checkpointer.py:298)
+19:30:10.907 [I] [process=0] /jax/checkpoint/read/bytes_per_sec: 3.6 GiB/s (total bytes: 12.1 GiB) (time elapsed: 3 seconds) (per-host) (1550279:base_pytree_checkpoint_handler.py:114)
+19:30:10.907 [I] Finished restoring checkpoint in 3.33 seconds from /home/richtech/.cache/openpi/openpi-assets/checkpoints/pi0_base/params. (1550279:checkpointer.py:309)
+Traceback (most recent call last):
+  File "/home/richtech/Documents/GitHub/openpi/scripts/train.py", line 280, in <module>
+    main(_config.cli())
+  File "/home/richtech/Documents/GitHub/openpi/scripts/train.py", line 236, in main
+    train_state, train_state_sharding = init_train_state(config, init_rng, mesh, resume=resuming)
+                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/richtech/Documents/GitHub/openpi/.venv/lib/python3.11/site-packages/jaxtyping/_decorator.py", line 559, in wrapped_fn
+    return wrapped_fn_impl(args, kwargs, bound, memos)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/richtech/Documents/GitHub/openpi/.venv/lib/python3.11/site-packages/jaxtyping/_decorator.py", line 483, in wrapped_fn_impl
+    out = fn(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^
+  File "/home/richtech/Documents/GitHub/openpi/scripts/train.py", line 126, in init_train_state
+    train_state = jax.jit(
+                  ^^^^^^^^
+jaxlib.xla_extension.XlaRuntimeError: RESOURCE_EXHAUSTED: Out of memory while trying to allocate 4831838208 bytes.
+--------------------
+For simplicity, JAX has removed its internal frames from the traceback of the following exception. Set JAX_TRACEBACK_FILTERING=off to include these.
